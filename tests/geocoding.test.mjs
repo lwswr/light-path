@@ -29,6 +29,25 @@ const result = () =>
     { status: 200 },
   );
 
+for (const [input, expectedQuery] of [
+  ["  Piccadilly  Gardens, Manchester  ", "Piccadilly Gardens, Manchester"],
+  ["Belfast City Hall", "Belfast City Hall"],
+  ["CF10 3NP", "CF10 3NP"],
+  ["King's Cross, London", "King's Cross, London"],
+]) {
+  test(`UK-only geocoding preserves the query “${expectedQuery}” without adding a city`, async (t) => {
+    const { geocodeLocation } = await freshApi();
+    const fetch = t.mock.method(globalThis, "fetch", async () => result());
+
+    await geocodeLocation(input);
+
+    assert.equal(fetch.mock.callCount(), 1);
+    const url = new URL(fetch.mock.calls[0].arguments[0]);
+    assert.equal(url.searchParams.get("q"), expectedQuery);
+    assert.equal(url.searchParams.get("countrycodes"), "gb");
+  });
+}
+
 test("duplicate searches share the request and later mode changes use cached results", async (t) => {
   const { geocodeLocation } = await freshApi();
   let calls = 0;

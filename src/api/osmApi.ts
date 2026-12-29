@@ -143,10 +143,6 @@ export async function geocodeLocation(query: string): Promise<GeoPoint> {
 }
 
 async function requestGeocodeLocation(query: string): Promise<GeoPoint> {
-  const withRegion = query.toLowerCase().includes("london")
-    ? query
-    : `${query}, London, UK`;
-
   type SearchResult = {
     lat: string;
     lon: string;
@@ -160,7 +156,7 @@ async function requestGeocodeLocation(query: string): Promise<GeoPoint> {
   let results: SearchResult[];
   try {
     const response = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=gb&namedetails=1&extratags=1&q=${encodeURIComponent(withRegion)}`,
+      `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=gb&namedetails=1&extratags=1&q=${encodeURIComponent(query)}`,
       { signal: controller.signal },
     );
     if (response.status === 429) {
