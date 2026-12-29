@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --theme-canvas: 247 248 245;
+    --theme-panel: 255 255 255;
+    --theme-surface: 250 251 249;
+    --theme-elevated: 255 255 255;
+    --theme-selected: 243 248 245;
+    --theme-line: 223 230 225;
+    --theme-line-strong: 200 221 211;
+    --theme-ink: 24 49 43;
+    --theme-ink-soft: 83 103 95;
+    --theme-muted: 104 124 114;
+    --theme-subtle: 101 119 111;
+    --theme-accent: 45 157 120;
+    --theme-accent-ink: 40 118 90;
+    --theme-accent-soft: 232 239 233;
+    --theme-accent-line: 116 166 147;
+    --theme-success-bg: 238 248 243;
+    --theme-success-line: 155 203 182;
+    --theme-success-ink: 40 118 90;
+    --theme-warning-bg: 255 249 223;
+    --theme-warning-line: 231 198 106;
+    --theme-warning-ink: 128 99 22;
+    --theme-warning-dot: 215 169 45;
+    --theme-danger-bg: 255 241 239;
+    --theme-danger-line: 232 170 161;
+    --theme-danger-ink: 157 70 58;
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    color: rgb(var(--theme-ink));
+    background: rgb(var(--theme-canvas));
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --theme-canvas: 12 21 19;
+    --theme-panel: 18 31 27;
+    --theme-surface: 25 41 36;
+    --theme-elevated: 29 47 41;
+    --theme-selected: 26 54 43;
+    --theme-line: 48 69 59;
+    --theme-line-strong: 76 115 96;
+    --theme-ink: 230 241 234;
+    --theme-ink-soft: 194 211 200;
+    --theme-muted: 165 185 174;
+    --theme-subtle: 148 173 160;
+    --theme-accent: 92 211 162;
+    --theme-accent-ink: 116 224 179;
+    --theme-accent-soft: 37 64 49;
+    --theme-accent-line: 76 141 111;
+    --theme-success-bg: 22 50 39;
+    --theme-success-line: 52 101 76;
+    --theme-success-ink: 128 224 176;
+    --theme-warning-bg: 57 47 22;
+    --theme-warning-line: 119 94 36;
+    --theme-warning-ink: 246 210 126;
+    --theme-warning-dot: 244 200 97;
+    --theme-danger-bg: 58 29 29;
+    --theme-danger-line: 123 65 61;
+    --theme-danger-ink: 255 171 156;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 320px;
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    overflow: hidden;
+    background: rgb(var(--theme-canvas));
+  }
+
+  button,
+  input,
+  select {
+    font-family: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: rgb(var(--theme-canvas));
+  color: rgb(var(--theme-ink));
+}
+
+/* OSM's public raster layer is keyless; invert only map imagery for dark mode. */
+.leaflet-tile.dark-map-tiles {
+  filter: invert(1) hue-rotate(180deg) brightness(0.82) saturate(0.78);
+}
+
+.leaflet-control-zoom {
+  border: 0 !important;
+  box-shadow: 0 4px 14px rgba(34, 56, 48, 0.12) !important;
+}
+
+.leaflet-control-zoom a {
+  color: rgb(var(--theme-ink)) !important;
+  background: rgb(var(--theme-panel)) !important;
+  border-color: rgb(var(--theme-line)) !important;
+}
+
+.leaflet-control-zoom a:hover,
+.leaflet-control-zoom a:focus-visible {
+  background: rgb(var(--theme-accent-soft)) !important;
+}
+
+.leaflet-control-zoom a.leaflet-disabled {
+  color: rgb(var(--theme-subtle)) !important;
+}
+
+.leaflet-container .leaflet-control-attribution {
+  background: rgb(var(--theme-panel) / 0.9);
+  color: rgb(var(--theme-muted));
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: rgb(var(--theme-accent-ink));
+}
+
+.leaflet-tooltip {
+  border: 0;
+  border-radius: 6px;
+  color: rgb(var(--theme-ink-soft));
+  background: rgb(var(--theme-elevated));
+  font-size: 11px;
+  box-shadow: 0 4px 12px rgba(34, 56, 48, 0.12);
+}
+
+.leaflet-tooltip-top::before {
+  border-top-color: rgb(var(--theme-elevated));
+}
+.leaflet-tooltip-bottom::before {
+  border-bottom-color: rgb(var(--theme-elevated));
+}
+.leaflet-tooltip-left::before {
+  border-left-color: rgb(var(--theme-elevated));
+}
+.leaflet-tooltip-right::before {
+  border-right-color: rgb(var(--theme-elevated));
+}
+
+.park-area {
+  stroke-linejoin: round;
+}
+
+.park-area:hover {
+  fill-opacity: 0.55;
+  stroke-width: 4.5;
+}
+
+.park-area-swatch {
+  color: #92400e;
+  border: 2px solid #b45309;
+  background: rgb(251 191 36 / 0.42);
+}
+
+:root[data-theme="dark"] .park-area-swatch {
+  color: #ffd166;
+  border-color: #ffd166;
+  background: rgb(245 158 11 / 0.36);
+}
+
+.leaflet-tooltip.park-area-tooltip {
+  padding: 8px 10px;
+  border: 1px solid rgb(var(--theme-warning-line));
+  color: rgb(var(--theme-warning-ink));
+  background: rgb(var(--theme-warning-bg));
+}
+
+.park-area-tooltip.leaflet-tooltip-top::before {
+  border-top-color: rgb(var(--theme-warning-line));
+}
+
+.park-area-tooltip.leaflet-tooltip-bottom::before {
+  border-bottom-color: rgb(var(--theme-warning-line));
+}
+
+.park-area-tooltip.leaflet-tooltip-left::before {
+  border-left-color: rgb(var(--theme-warning-line));
+}
+
+.park-area-tooltip.leaflet-tooltip-right::before {
+  border-right-color: rgb(var(--theme-warning-line));
+}
