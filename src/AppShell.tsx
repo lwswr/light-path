@@ -14,6 +14,7 @@ type SubmittedSearch = {
 
 export function AppShell() {
   const { theme, toggleTheme } = useTheme();
+  const [mobilePlannerOpen, setMobilePlannerOpen] = useState(true);
   const [from, setFrom] = useState("The Garden Cinema");
   const [to, setTo] = useState("Lincoln Inn Chapel");
   const [routeMode, setRouteMode] = useState<"roadFirst" | "evening">(
@@ -43,11 +44,13 @@ export function AppShell() {
   };
 
   return (
-    <main className="grid h-screen grid-cols-[390px_1fr] overflow-hidden bg-canvas text-ink max-[760px]:grid-cols-1 max-[760px]:grid-rows-[42%_58%]">
-      <div className="h-full min-h-0 max-[760px]:order-2">
+    <main className="app-shell text-ink" data-planner-open={mobilePlannerOpen}>
+      <div className="planner-slot">
         <Sidebar
           darkMode={theme === "dark"}
           onThemeToggle={toggleTheme}
+          mobileExpanded={mobilePlannerOpen}
+          onMobileToggle={() => setMobilePlannerOpen((open) => !open)}
           from={from}
           to={to}
           hasSearch={submittedSearch !== null}
@@ -73,7 +76,7 @@ export function AppShell() {
         />
       </div>
 
-      <div className="h-full min-w-0 min-h-0 max-[760px]:order-1">
+      <div className="map-slot">
         <RouteMap
           darkMode={theme === "dark"}
           routes={planner.routes}

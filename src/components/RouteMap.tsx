@@ -23,17 +23,40 @@ function FitRoute({
   const map = useMap();
 
   useEffect(() => {
-    if (points && points.length > 1) {
-      map.fitBounds(latLngBounds(points), { padding: [50, 50], maxZoom: 16 });
-      return;
-    }
+    const fitRoute = () => {
+      const bounds =
+        points && points.length > 1
+          ? latLngBounds(points)
+          : start && end
+            ? latLngBounds([start, end])
+            : null;
+      if (!bounds) return;
 
-    if (start && end) {
-      map.fitBounds(latLngBounds([start, end]), {
-        padding: [60, 60],
+      const size = map.getSize();
+      map.fitBounds(bounds, {
+        padding: [Math.min(50, size.x / 8), Math.min(50, size.y / 4)],
         maxZoom: 16,
+        animate: false,
       });
-    }
+    };
+
+    fitRoute();
+
+    // Leaflet also needs a resize notification when only the planner changes size.
+    let frame = 0;
+    const observer = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        map.invalidateSize({ pan: false });
+        fitRoute();
+      });
+    });
+    observer.observe(map.getContainer());
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [map, points, start, end]);
 
   return null;
@@ -108,7 +131,7 @@ export function RouteMap(props: RouteMapProps) {
     >
       {loading && (
         <div className="pointer-events-none absolute inset-0 z-[800] flex items-center justify-center bg-canvas/30 backdrop-blur-[1px]">
-          <div className="flex items-center gap-3 rounded-2xl border border-line bg-panel/95 px-4 py-3 shadow-[0_10px_30px_rgba(31,54,47,0.14)]">
+          <div className="mx-3 flex max-w-sm items-center gap-3 rounded-2xl border border-line bg-panel/95 px-4 py-3 shadow-[0_10px_30px_rgba(31,54,47,0.14)]">
             <div
               aria-hidden="true"
               className="h-8 w-8 shrink-0 animate-spin rounded-full border-[3px] border-warning-dot border-t-transparent"
@@ -127,7 +150,7 @@ export function RouteMap(props: RouteMapProps) {
 
       <aside
         aria-label="Map key"
-        className="absolute bottom-8 right-4 z-[500] min-w-[180px] rounded-xl border border-line bg-panel/95 p-3 text-[11px] text-ink-soft shadow-[0_8px_24px_rgba(20,35,30,0.18)] backdrop-blur-sm"
+        className="map-key absolute bottom-8 right-4 z-[500] min-w-[180px] rounded-xl border border-line bg-panel/95 p-3 text-[11px] text-ink-soft shadow-[0_8px_24px_rgba(20,35,30,0.18)] backdrop-blur-sm"
       >
         <h2 className="mb-2 text-[10px] font-black uppercase tracking-[0.1em] text-ink">
           Map key

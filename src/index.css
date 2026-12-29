@@ -79,7 +79,7 @@
   body,
   #root {
     width: 100%;
-    min-width: 320px;
+    min-width: 0;
     height: 100%;
     margin: 0;
   }
@@ -100,6 +100,90 @@
   }
 }
 
+.app-shell {
+  display: grid;
+  grid-template-columns: 390px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: rgb(var(--theme-canvas));
+}
+
+.planner-slot,
+.map-slot {
+  min-width: 0;
+  min-height: 0;
+}
+
+.map-slot {
+  isolation: isolate;
+}
+
+.planner-panel {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid rgb(var(--theme-line));
+  padding: 24px 22px;
+  background: rgb(var(--theme-panel));
+  box-shadow: 8px 0 28px rgb(31 54 47 / 0.07);
+}
+
+.planner-header {
+  flex-shrink: 0;
+  margin-bottom: 22px;
+}
+
+.planner-content {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-padding-block: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--theme-line-strong)) transparent;
+}
+
+.planner-content > form {
+  flex-shrink: 0;
+}
+
+.mobile-panel-toggle {
+  display: none;
+}
+
+.location-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 8px;
+}
+
+.location-field {
+  grid-column: 1;
+}
+
+.location-field input::placeholder {
+  color: rgb(var(--theme-subtle));
+  font-weight: 400;
+}
+
+.swap-locations {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.route-results {
+  flex: 1 0 auto;
+  overflow-wrap: anywhere;
+}
+
 .leaflet-container {
   width: 100%;
   height: 100%;
@@ -114,10 +198,15 @@
 
 .leaflet-control-zoom {
   border: 0 !important;
+  overflow: hidden;
+  border-radius: 12px !important;
   box-shadow: 0 4px 14px rgba(34, 56, 48, 0.12) !important;
 }
 
-.leaflet-control-zoom a {
+.leaflet-container .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
   color: rgb(var(--theme-ink)) !important;
   background: rgb(var(--theme-panel)) !important;
   border-color: rgb(var(--theme-line)) !important;
@@ -205,4 +294,174 @@
 
 .park-area-tooltip.leaflet-tooltip-right::before {
   border-right-color: rgb(var(--theme-warning-line));
+}
+
+/* Compact portrait layout, also used by short landscape phone viewports. */
+@media (max-width: 760px), (max-width: 1024px) and (max-height: 500px) {
+  .app-shell {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(128px, 36%) minmax(0, 1fr);
+  }
+
+  .app-shell[data-planner-open="false"] {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  .planner-slot {
+    position: relative;
+    z-index: 600;
+    order: 1;
+  }
+
+  .map-slot {
+    order: 0;
+  }
+
+  .planner-panel {
+    border-top: 1px solid rgb(var(--theme-line));
+    border-right: 0;
+    border-radius: 22px 22px 0 0;
+    padding: 0;
+    box-shadow: 0 -6px 24px rgb(31 54 47 / 0.08);
+  }
+
+  .planner-header {
+    gap: 8px;
+    margin-bottom: 0;
+    padding: 12px max(16px, env(safe-area-inset-right)) 12px
+      max(16px, env(safe-area-inset-left));
+  }
+
+  .planner-brand {
+    gap: 8px;
+    font-size: 20px;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
+
+  .mobile-panel-toggle {
+    display: flex;
+  }
+
+  .planner-content {
+    padding: 0 max(16px, env(safe-area-inset-right))
+      max(16px, env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
+  }
+
+  .planner-panel[data-expanded="false"] {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .planner-panel[data-expanded="false"] .planner-content {
+    display: none;
+  }
+
+  .location-field {
+    min-height: 48px;
+  }
+
+  .location-field input {
+    font-size: 16px;
+  }
+
+  .route-modes {
+    padding: 6px;
+  }
+
+  .route-mode-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .route-mode-card {
+    min-height: 64px;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 8px;
+    padding: 10px 8px;
+  }
+
+  .route-mode-card:has(input:checked) {
+    border-color: rgb(var(--theme-accent));
+    box-shadow: inset 0 0 0 1px rgb(var(--theme-accent-line));
+  }
+
+  .route-mode-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .route-mode-description,
+  .route-mode-indicator,
+  .map-key {
+    display: none;
+  }
+
+  .planner-form-section {
+    padding-bottom: 16px;
+  }
+
+  .route-results {
+    padding-top: 16px;
+  }
+
+  .leaflet-top .leaflet-control {
+    margin-top: max(12px, env(safe-area-inset-top));
+  }
+
+  .leaflet-left .leaflet-control {
+    margin-left: max(12px, env(safe-area-inset-left));
+  }
+
+  .leaflet-container .leaflet-control-attribution {
+    max-width: 100%;
+    padding-right: max(6px, env(safe-area-inset-right));
+    font-size: 10px;
+  }
+}
+
+/* A side-by-side planner keeps a short landscape map usable. */
+@media (min-width: 600px) and (max-width: 1024px) and (max-height: 500px) {
+  .app-shell,
+  .app-shell[data-planner-open="false"] {
+    grid-template-columns: minmax(280px, 46%) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .planner-slot {
+    order: 0;
+  }
+
+  .map-slot {
+    order: 1;
+  }
+
+  .planner-panel,
+  .planner-panel[data-expanded="false"] {
+    border-top: 0;
+    border-right: 1px solid rgb(var(--theme-line));
+    border-radius: 0;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: 0;
+  }
+
+  .planner-panel[data-expanded="false"] .planner-content {
+    display: flex;
+  }
+
+  .mobile-panel-toggle {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin {
+    animation: none;
+  }
+
+  button,
+  label {
+    transition: none !important;
+  }
 }
